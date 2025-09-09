@@ -128,3 +128,13 @@ func CloseDB() error {
 	}
 	return nil
 }
+
+// GetDB returns the database connection for health checks
+func GetDB() *sql.DB {
+	return db
+}
+
+// IsDBReady returns whether the database is initialized and ready
+func IsDBReady() bool {
+	return dbReady && db != nil
+}

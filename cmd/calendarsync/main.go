@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/AryanRogye/CalendarSync/internal/api/routes"
 	"github.com/AryanRogye/CalendarSync/internal/cli"
 	"github.com/AryanRogye/CalendarSync/internal/db"
 	"github.com/AryanRogye/CalendarSync/internal/encrypt"
@@ -60,11 +61,8 @@ func main() {
 func start(session session.Session) {
 	mux := http.NewServeMux()
 
-	// API stubs
-	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		w.Write([]byte(`{"ok":true}`))
-	})
+	// Setup API routes
+	routes.SetupAPIRoutes(mux, session)
 
 	// Serve web/dist with SPA fallback to index.html
 	dist := "web/dist"
@@ -81,5 +79,8 @@ func start(session session.Session) {
 	}))
 
 	log.Println("Server running at http://localhost:8080")
+	log.Println("API endpoints available:")
+	log.Println("  GET /api/health  - Health check")
+	log.Println("  GET /api/status  - Detailed status")
 	log.Fatal(http.ListenAndServe("127.0.0.1:8080", mux))
 }
